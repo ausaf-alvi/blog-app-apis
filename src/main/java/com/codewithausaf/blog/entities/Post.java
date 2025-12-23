@@ -6,6 +6,8 @@ import lombok.Setter;
 
 import javax.persistence.*;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name="posts")
@@ -33,4 +35,12 @@ public class Post {
 
     @ManyToOne
     private User user;
+
+    // This is the Inverse side of entity-to-entity relationship. It has mappedBy details just to signify the relationship
+    // Inverse side does not control the foreign key column
+    // Owning side is Comment class (i.e. Comment class owns the foreign key column in this relationship)
+    // This relationship is managed by post field present in Comment class
+    // One post has many comments
+    @OneToMany(mappedBy = "post", cascade = CascadeType.ALL)
+    private Set<Comment> comments=new HashSet<Comment>();
 }
